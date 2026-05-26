@@ -1,0 +1,38 @@
+{{ $href := .Get "href" }}
+{{ $name := .Get "name" }}
+{{ $role := .Get "role" }}
+{{ $initials := .Get "initials" }}
+{{ $photo := .Get "photo" }}
+{{/* Resolve internal paths for GitHub Pages (e.g. /repo-name/...) */}}
+{{ $link := "" }}
+{{ with .Get "pageRef" }}
+  {{ with $.Page.GetPage . }}
+    {{ $link = .RelPermalink }}
+  {{ end }}
+{{ end }}
+{{ if not $link }}
+  {{ with $href }}
+    {{ if or (hasPrefix . "http://") (hasPrefix . "https://") (hasPrefix . "mailto:") }}
+      {{ $link = . }}
+    {{ else }}
+      {{/* Leading "/" breaks subpath sites (GitHub Pages); relURL needs a relative path */}}
+      {{ $link = (strings.TrimPrefix "/" .) | relURL }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+<a class="wecan-member" href="{{ $link }}">
+  {{ if $photo }}
+    {{ $img := resources.Get $photo }}
+    {{ if $img }}
+    <img class="wecan-member__avatar" src="{{ $img.RelPermalink }}" alt="{{ $name }}" width="44" height="44" loading="lazy" />
+    {{ else }}
+    <img class="wecan-member__avatar" src="{{ $photo | relURL }}" alt="{{ $name }}" width="44" height="44" loading="lazy" />
+    {{ end }}
+  {{ else }}
+  <span class="wecan-member__initials" aria-hidden="true">{{ $initials }}</span>
+  {{ end }}
+  <span>
+    <span class="wecan-member__name">{{ $name }}</span>
+    <span class="wecan-member__role">{{ $role }}</span>
+  </span>
+</a>
