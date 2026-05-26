@@ -20,22 +20,30 @@
   weight = 20
 
 [[main]]
-  name = "Eric Gerber"
+  name = "Ari Spokony"
   parent = "Team Members"
-  pageRef = "EricGerber"
+  pageRef = "Ari_Spokony"
   weight = 20
 
-[[main]]
-  name = "Mark Fontenot"
-  parent = "Team Members"
-  pageRef = "MarkFontenot"
-  weight = 20
 
 [[main]]
-  name = "A New Guy"
-  parent = "Team Members"
-  pageRef = "ANewGuy"
-  weight = 20
+name = "Anjali Patel"
+parent = "Team Members"
+pageRef = "Anjali_Patel"
+weight = 20
+
+
+[[main]]
+name = "Rayna Patel"
+parent = "Team Members"
+pageRef = "Rayna_Patel"
+weight = 20
+
+[[main]]
+name = "Bobby Bress"
+parent = "Team Members"
+pageRef = "Bobby_Bress"
+weight = 20
 
 #[[main]]
 #  name = "Blog"
