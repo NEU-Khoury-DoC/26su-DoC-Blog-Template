@@ -1,0 +1,16 @@
+{{- $lines := split (.Inner | replaceRE "\r\n" "\n") "\n" -}}
+<div class="wecan-glance reveal-on-scroll">
+  {{- range $lines -}}
+    {{- $line := trim . " \t" -}}
+    {{- $line = strings.TrimPrefix "- " $line -}}
+    {{- if and $line (strings.Contains $line "::") -}}
+      {{- $parts := split $line "::" -}}
+      {{- $label := trim (index $parts 0) " \t" -}}
+      {{- $value := trim (delimit (after 1 $parts) "::") " \t" -}}
+      <div class="wecan-glance__item">
+        <span class="wecan-glance__label">{{ $label }}</span>
+        <span class="wecan-glance__value">{{ $value }}</span>
+      </div>
+    {{- end -}}
+  {{- end -}}
+</div>
